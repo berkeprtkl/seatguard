@@ -1,0 +1,22 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: seatguard-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: seatguard
+      POSTGRES_USER: seatguard
+      POSTGRES_PASSWORD: seatguard_secret
+    ports:
+      # Bilgisayarda yerel bir PostgreSQL (5432) kuruluysa çakışmaması için dış portu 5433 yaptık
+      - "5433:5432"
+    volumes:
+      - seatguard_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U seatguard -d seatguard"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  seatguard_pgdata:

@@ -1,0 +1,35 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: seatguard-backend
+  datasource:
+    url: jdbc:postgresql://localhost:5433/seatguard
+    username: seatguard
+    password: seatguard_secret
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      maximum-pool-size: 20
+      minimum-idle: 5
+      connection-timeout: 10000
+  sql:
+    init:
+      mode: always
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        format_sql: false
+        jdbc:
+          time_zone: UTC
+    show-sql: false
+
+seatguard:
+  booking:
+    lock-duration-seconds: 300
+    cleanup-interval-ms: 5000
+  scheduling:
+    enabled: true
